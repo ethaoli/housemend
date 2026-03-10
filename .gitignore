@@ -1,0 +1,19 @@
+# dependencies
+node_modules/
+
+# env files
+.env
+.env.local
+.env*.local
+
+# Next.js
+.next/
+out/
+
+# build
+dist/
+
+# misc
+.DS_Store
+*.pem
+npm-debug.log*

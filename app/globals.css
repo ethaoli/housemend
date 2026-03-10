@@ -1,0 +1,96 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #FFF8F0;
+  --primary: #EA580C;
+  --text: #1C1C1E;
+  --text-secondary: #6C6C70;
+  --separator: #E5DDD6;
+}
+
+/* Native app base */
+*, *::before, *::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  height: 100%;
+  /* Prevent iOS font size adjustment on rotate */
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  height: 100%;
+  min-height: 100dvh;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI",
+    Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overscroll-behavior-y: none;
+}
+
+/* Tap press feedback — replaces hover on mobile */
+button:active:not(:disabled),
+[role="button"]:active {
+  transform: scale(0.97);
+  opacity: 0.88;
+}
+
+button,
+[role="button"] {
+  transition: transform 0.08s ease, opacity 0.08s ease;
+  cursor: pointer;
+}
+
+/* Minimum tap target */
+button, [role="button"], a {
+  min-height: 44px;
+}
+
+/* No outline on touch; keep for keyboard users */
+:focus:not(:focus-visible) {
+  outline: none;
+}
+:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+/* Smooth iOS-style scroll */
+.scroll-area {
+  -webkit-overflow-scrolling: touch;
+  overflow-y: auto;
+}
+
+@layer utilities {
+  /* Full-width primary CTA */
+  .btn-primary {
+    @apply w-full bg-orange-600 active:bg-orange-700 text-white font-bold
+           rounded-2xl flex items-center justify-center gap-3
+           disabled:opacity-40 disabled:cursor-not-allowed;
+    font-size: 1.2rem;
+    padding: 18px 24px;
+    min-height: 60px;
+    letter-spacing: -0.01em;
+  }
+
+  /* Flat section label — iOS-style */
+  .section-label {
+    @apply text-xs font-bold text-stone-400 uppercase tracking-widest px-5 pt-6 pb-2;
+  }
+
+  /* iOS-style row */
+  .list-row {
+    @apply flex items-start gap-4 px-5 py-4 bg-white;
+  }
+
+  /* Thin separator */
+  .row-sep {
+    @apply border-b border-stone-100 mx-5;
+  }
+}
