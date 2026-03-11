@@ -29,7 +29,13 @@ export default function AuthForm({ onAuth }: Props) {
 
     try {
       if (mode === "signup") {
-        const { data, error } = await supabase.auth.signUp({ email, password });
+        const { data, error } = await supabase.auth.signUp({
+          email,
+          password,
+          options: {
+            emailRedirectTo: `${window.location.origin}/auth/callback`,
+          },
+        });
         if (error) throw error;
         // If session returned immediately, email confirmation is disabled — log them in
         if (data.session) {
